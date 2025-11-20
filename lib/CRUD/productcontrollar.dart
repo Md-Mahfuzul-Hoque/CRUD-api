@@ -1,3 +1,4 @@
+
 import 'dart:convert';
 
 import 'package:crud_api_rest/CRUD/model/productModel.dart';
@@ -30,7 +31,6 @@ class ProductController{
       body: jsonEncode(
           {
             "ProductName": data.productName,
-            // ProductCode auto-generate করা হচ্ছে
             "ProductCode": DateTime.now().microsecondsSinceEpoch,
             "Img": data.img,
             "Qty": data.qty,
@@ -49,9 +49,9 @@ class ProductController{
     }
   }
 
-  // --- Update মেথড যোগ করা হয়েছে ---
+
   Future<bool> updateProduct(Data data) async {
-    if (data.sId == null) return false; // ID ছাড়া আপডেট করা সম্ভব নয়
+    if (data.sId == null) return false;
 
     final response = await http.post(
       Uri.parse(Urls.updateProduct(data.sId!)),
@@ -61,7 +61,7 @@ class ProductController{
       body: jsonEncode(
           {
             "ProductName": data.productName,
-            "ProductCode": data.productCode, // Update-এর সময় ProductCode একই থাকবে
+            "ProductCode": data.productCode,
             "Img": data.img,
             "Qty": data.qty,
             "UnitPrice": data.unitPrice,
@@ -79,7 +79,6 @@ class ProductController{
       return false;
     }
   }
-  // -----------------------------------
 
   Future<bool>deleteProduct(String ProductId) async {
     final response = await http.get(Uri.parse(Urls.deleteProduct(ProductId)));
@@ -91,3 +90,4 @@ class ProductController{
     }
   }
 }
+
